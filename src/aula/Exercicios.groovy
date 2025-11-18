@@ -1,0 +1,215 @@
+package aula
+
+import cliente.Cliente
+import cliente.Produto
+import cliente.Somar
+import cliente.Venda
+import org.junit.Test
+import cliente.Cliente as Xu
+import static javax.swing.JFrame.EXIT_ON_CLOSE as ex
+
+class Exercicios {
+
+    @Test
+    void exercicio1ponto2() {
+        int a = 10;
+        println a.class
+        println a.toString()
+
+        println 12l
+
+        println 11g.class.name
+
+        BigDecimal valor = 200.50
+        println valor
+    }
+
+    @Test
+    void exercicio2() {
+        Cliente c = new Cliente()
+        c.setNome "Romulo"
+        c.setData new Date()
+
+        println( c.somar(10,10))
+        println c.getNome() + " - " + c.getData()
+    }
+
+    @Test
+    void exercicio3() {
+        Cliente c = new Cliente()
+        println c.getNome() + " - " + c.getData()
+
+        Cliente c1 = new Cliente(nome:"Romulo")
+        println c1.getNome() + " - " + c1.getData()
+
+        Cliente c2 = new Cliente(data: new Date())
+        println c2.getNome() + " - " + c2.getData()
+
+        Cliente c3 = new Cliente(nome: "Romulo xx", data: new Date())
+        println c3.getNome() + " - " + c3.getData()
+    }
+
+    @Test
+    void exercicio4() {
+        Cliente c3 = new Cliente(nome: "Romulo yy", data: new Date())
+        println c3.getNome()
+        println c3.getData()
+        println c3["nome"]
+        println c3["data"]
+
+        c3["nome"] = "Andressa"
+
+        println c3["nome"]
+    }
+
+    //direct filed acess
+    @Test
+    void exercicio5() {
+        Produto p = new Produto("CD", 12.00)
+        println p.nome
+        p.valor = 15
+        System.out.println(p.nome + " - " + p.valor)
+    }
+
+    //operador as
+    @Test
+    void exercicio6() {
+        Xu c = new Xu(nome:"Maria Clara", data: new Date())
+        println c.getNome() + " - " + c.getData()
+    }
+
+    //optional parameters
+    @Test
+    void exercicio7() {
+        Venda v = new Venda()
+        println(v.vender(100))
+        println(v.vender(100, 15))
+    }
+
+    //array optional parameters
+    @Test
+    void exercicio8() {
+        Somar soma = new Somar()
+        println soma.somar(10)
+        println soma.somar(10, 10)
+        println soma.somar(10, 10, 10)
+    }
+
+    //sale navagator operator
+    //operador? para evitar nullpointer execption
+    @Test
+    void exercicio9() {
+        Cliente c = null;
+        println c?.getNome()
+
+        Cliente c2 = new Cliente()
+        c2?.nome = "Meu nome"
+        println c2?.nome
+        println c2?.getNome()
+
+    }
+
+    //spread operator
+    @Test
+    void exercicio10() {
+        List<String> colecao = new ArrayList<>()
+        colecao.add("Romulo")
+        colecao.add(null)
+        colecao.add("Andressa")
+        colecao.add("Maria Clara")
+        colecao.add("Lucas")
+        println colecao
+
+        //no java
+        List<String> colecaoMaiusculo = new ArrayList<>();
+        for (String item : colecao) {
+            if (item !=null) {
+                colecaoMaiusculo.add item.toUpperCase()
+            }
+        }
+
+        println colecaoMaiusculo
+
+        //no groovy
+        List<String> colecaoGroovy = new ArrayList<>();
+        colecaoGroovy.add("Romulo")
+        colecaoGroovy.add(null)
+        colecaoGroovy.add("Andressa")
+        colecaoGroovy.add("Maria Clara")
+        colecaoGroovy.add("Lucas")
+
+        colecaoGroovy = colecaoGroovy*.toUpperCase()
+        println colecaoGroovy
+    }
+
+    //checked exeptions
+    @Test
+    void exercicio11() {
+        URL url = null
+        try {
+            url = new URL("http://google.com.br")
+        }catch (Exception e) {
+            e.printStackTrace()
+        }
+        println url
+
+        //utilizando dry
+        URL url2 = new URL("http://google.com.br")
+        println url2
+
+    }
+
+    //boolean avaluation
+    @Test
+    void exercicio12() {
+        String nome = null
+        //no java
+        // if (nome != null) {
+        //no groovy nao precisa digitar
+        if (nome) {
+            println true
+        } else {
+            println false
+        }
+
+        nome = "Romulo"
+        if (nome) {
+            println true
+        } else {
+            println false
+        }
+
+        int valor = 0;
+        //no java
+        //if (valor > 0)
+        //no groovy
+        if (valor) {
+            println true
+        } else {
+            println false
+        }
+
+        List<String> colecao = new ArrayList<>()
+        if (colecao) {
+            println true
+        } else {
+            println false
+        }
+
+        List<String> colecao2 = new ArrayList<>()
+        colecao2.add("Romulo")
+        if (colecao) {
+            println true
+        } else {
+            println false
+        }
+    }
+
+
+    //operator overloading
+    @Test
+    void exercicio13() {
+
+    }
+
+}
