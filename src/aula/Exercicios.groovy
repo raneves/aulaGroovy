@@ -1,7 +1,12 @@
 package aula
 
 import cliente.Cliente
+import cliente.Comida
+import cliente.Conexao
+import cliente.Funcionario
+import cliente.Funcionario2
 import cliente.Nota
+import cliente.Pedido
 import cliente.Produto
 import cliente.Somar
 import cliente.Venda
@@ -262,6 +267,91 @@ class Exercicios {
     @Test
     void exercicio13ponto3() {}
 
-    //ATS transformations
+    //ATS transformations, ToString
+    @Test
+    void exercicio14() {
+        Funcionario f = new Funcionario(nome: "Romulo", idade: 46, salario: 120 )
+        println f.toString()
+    }
+
+    //ATS transformations, equals e HashCode
+    @Test
+    void exercicio15() {
+        Funcionario2 f1 = new Funcionario2(nome: "Romulo", idade: 46, salario: 120 )
+        Funcionario2 f2 = new Funcionario2(nome: "Romulo", idade: 46, salario: 120 )
+
+        println f1.equals(f2)
+        println f2.equals(f1)
+    }
+
+    //ATS transformations, Immutable
+    @Test
+    void exercicio16() {
+        Pedido p = new Pedido(cliente: "Romulo", numero: 10)
+
+        println p.cliente + " - " + p.numero
+        println p
+    }
+
+    //ATS transformations, Singleton
+    @Test
+    void exercicio17() {
+        Conexao.instance.valor = 10
+        println Conexao.instance.valor
+
+        Conexao con  = Conexao.instance;
+        con.valor = 11
+        println Conexao.instance.valor
+    }
+
+    //ATS transformations, Builder
+
+    //Builder: nao tm construtor, nao tem get e set, usa um metodo estatico chamado builder para construir a classe
+    @Test
+    void exercicio18() {
+        Comida comida = Comida.builder().fruta("marca").bebida("agua").doce("chocolate").build()
+        println comida.bebida
+        println comida.doce
+        println comida.fruta
+    }
+
+    //def
+    @Test
+    void exercicio19() {
+        def objeto = "meu nome" //vai transformar em uma String, eh o var
+        println objeto.getClass()
+
+        objeto = 10 //agora sera um inteiro
+        println objeto.getClass()
+
+        objeto = new Pedido(cliente: "romulo", numero: 10)
+        println objeto.getClass()
+    }
+
+    //def
+    @Test
+    void exercicio20() {
+        def teste = new cliente.Teste();
+        def v1 = teste.metodoDef1(1,2)
+        println v1
+    }
+
+    //for in
+    @Test
+    void exercicio21() {
+        def colecao = new ArrayList<String>()
+        colecao.add("romulo")
+        colecao.add("Andressa")
+        colecao.add("Maria Clara")
+        colecao.add("Lucas")
+
+        for (String item : colecao) {//no java
+            println item
+        }
+
+        for (item in colecao) {//no groovy
+            println item
+        }
+    }
 
 }
