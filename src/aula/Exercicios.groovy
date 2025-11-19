@@ -1,6 +1,7 @@
 package aula
 
 import cliente.Cliente
+import cliente.Nota
 import cliente.Produto
 import cliente.Somar
 import cliente.Venda
@@ -209,7 +210,58 @@ class Exercicios {
     //operator overloading
     @Test
     void exercicio13() {
+        //SINTAXE GROOBY
+        // a[b] soma
+        // <<
+        //>>
+        //++
+        //--
+        //+a
+        //-a
+        Nota n1 = new Nota(itens:2, valor: 20)
+        Nota n2 = new Nota(itens:2, valor: 20)
+        Nota n3 = n1.plus(n2)
+
+        Nota n4 = n1 + n2
+
+        println n3.getValor() + "- " + n3.itens
+
+        n1++
+        println n1.valor + " - " + n1.itens
+    }
+
+
+    @Test
+    void exercicio13ponto2() {
+        BigDecimal v = new BigDecimal(20) //no java
+        BigDecimal v1 = 10; //no groovy
+
+        println(v1)
+
+        v1 = v1 + 1 //no groovy
+        BigDecimal x = v1.add( new BigDecimal(1)) //no java
+
+        println(v1)
+
+        v1++
+
+        println(v1)
+
+        Date data  = new Date()
+        println data
+
+        data ++
+
+        println data
+        data --
+        println data
 
     }
+
+    //Trait
+    @Test
+    void exercicio13ponto3() {}
+
+    //ATS transformations
 
 }
