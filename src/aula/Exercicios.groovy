@@ -1,14 +1,19 @@
 package aula
 
+import cliente.Cantor
 import cliente.Cliente
 import cliente.Comida
 import cliente.Conexao
 import cliente.Funcionario
 import cliente.Funcionario2
 import cliente.Nota
+import cliente.Palco
 import cliente.Pedido
 import cliente.Produto
+import cliente.Relatorio
 import cliente.Somar
+import cliente.Tela
+import cliente.Torcida
 import cliente.Venda
 import org.junit.Test
 import cliente.Cliente as Xu
@@ -354,4 +359,122 @@ class Exercicios {
         }
     }
 
+    public int metodo(int v1, int v2) {
+        v1 + v2 //nao precisa return eh groovy
+    }
+
+    //Closures
+    @Test
+    void exercicio22() {
+        println metodo(10,10)
+
+        //para criar uma clousers
+        def metodo2 = {int v1, int v2 ->
+            v1 + v2
+        } //exatemente o que faz o metodo acima,soh que como closers
+
+        println metodo2(20,20)
+    }
+    //programacao funcional
+    //sintaxe {area de parametros -> "areaa do corpo"}
+    //exemplo {int v1, int v2 -> v1 + v2 }
+
+    @Test
+    void exercicio23() {
+        def imprimir = {String v ->
+            String temp = v.trim().replace("a", "@")
+            temp = temp.toUpperCase()
+            temp
+        }
+
+        println imprimir(" Romulo ")
+        println imprimir (" Teste ")
+    }
+
+
+    @Test
+    void exercicio24() {
+        def funcao = {v1, v2 ->
+            v1 + v2
+        }
+        def r1 = funcao(5,5)
+        println r1.class
+        println r1
+
+        def r2 = funcao("Romu","lo")
+        println r2.class
+        println r2
+    }
+
+
+    //repassar ponteiro
+    @Test
+    void exercicio25() {
+        //Capitalize - no groovy coloca a primeira letra como maiusculo
+        def limpeza ={texto -> texto.trim().replace("a", "@").replace(" ", "").capitalize()}
+        def rel = new Relatorio()
+        rel.emitir(" r o m u l o", limpeza)
+    }
+
+    //programacao funcional
+    //o ultimo parametro eh dinamico
+    @Test
+    void exercicio26() {
+        def rel = new Relatorio()
+        rel.emitir("ROMULO") {
+            v -> v + " neves"
+        }
+    }
+
+    //it {def it >}
+    @Test
+    void exercicio27() {
+        def rel = new Relatorio()
+        rel.emitir("ROMULO") {
+            it + " Neves"
+        }
+
+        rel.emitir("ROMULO") {
+            it.reverse()
+        }
+    }
+
+    //programacao funcional
+    @Test
+    void exercicio28() {
+        Palco palco = new Palco()
+        Cantor cantor =null
+
+        def imp = {
+            println "vou cantar"
+        }
+        cantor = imp
+        cantor.cantar()
+        palco.show(cantor)
+
+        cantor = {println "agora vou cantar novamente"} //isso pq a interface tem apenas 1 metodo
+        cantor.cantar()
+    }
+
+    //programacao funcional
+    //implementacao de interfaces nao funcional
+    //operador as
+    @Test
+    void exercicio29() {
+        Torcida t = null;
+        def vascaino = [ //quando tem 2 metodos tem que definir qual metodo
+              pular : {println "vascaino pulando"},
+              gritar : {p -> println "vascaino gritando"}
+        ] as Torcida
+        t = vascaino
+        t.pular()
+        t.gritar("vai.....")
+    }
+
+    //nao pode ser Test, pq vamos testar uma interface grafica
+    @Test
+    void exercicio30() {
+        def tela = new Tela()
+        tela.setVisible(true)
+    }
 }
